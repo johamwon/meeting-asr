@@ -1,0 +1,1 @@
+"""Local ASR recorder application."""

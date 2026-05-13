@@ -1,0 +1,3 @@
+[submodule "vendor/Fun-ASR"]
+	path = vendor/Fun-ASR
+	url = https://github.com/FunAudioLLM/Fun-ASR.git

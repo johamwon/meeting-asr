@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>本地录音转写</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="workspace">
+        <aside class="panel upload-panel">
+          <div class="brand">
+            <div>
+              <h1>录音转文本</h1>
+              <p id="statusText">正在读取本地模型状态...</p>
+            </div>
+            <span id="modelBadge" class="badge">本地</span>
+          </div>
+
+          <form id="uploadForm" class="upload-form">
+            <label class="dropzone" for="audioFile">
+              <input id="audioFile" name="file" type="file" accept="audio/*,.wav,.mp3,.flac,.m4a" required />
+              <span class="drop-title">选择录音文件</span>
+              <span id="fileName" class="drop-subtitle">WAV、MP3、FLAC 优先</span>
+            </label>
+
+            <div class="field-grid">
+              <label>
+                <span>语言</span>
+                <select id="language" name="language">
+                  <option value="zh">中文</option>
+                  <option value="en">英文</option>
+                  <option value="">自动</option>
+                </select>
+              </label>
+              <label>
+                <span>说话人数</span>
+                <select id="maxSpeakers" name="max_speakers">
+                  <option value="0">自动</option>
+                  <option value="1">1 人</option>
+                  <option value="2">最多 2 人</option>
+                  <option value="3">最多 3 人</option>
+                  <option value="4">最多 4 人</option>
+                  <option value="5">最多 5 人</option>
+                  <option value="6">最多 6 人</option>
+                  <option value="7">最多 7 人</option>
+                  <option value="8">最多 8 人</option>
+                </select>
+              </label>
+            </div>
+
+            <button id="submitButton" type="submit">开始转写</button>
+          </form>
+
+          <div class="notice" id="notice"></div>
+          <div class="task-meta" id="taskMeta"></div>
+        </aside>
+
+        <section class="result-area">
+          <div class="toolbar">
+            <nav class="tabs" aria-label="结果视图">
+              <button class="tab active" data-tab="minutes" type="button">纪要</button>
+              <button class="tab" data-tab="transcript" type="button">原文</button>
+              <button class="tab" data-tab="speakers" type="button">说话人</button>
+            </nav>
+            <button id="exportButton" class="secondary" type="button" disabled>导出 Markdown</button>
+          </div>
+
+          <div id="emptyState" class="empty-state">
+            <h2>等待录音</h2>
+            <p>上传后会在本地完成转写、说话人分离和纪要整理。</p>
+          </div>
+
+          <article id="minutesView" class="view active"></article>
+          <article id="transcriptView" class="view"></article>
+          <article id="speakersView" class="view"></article>
+        </section>
+      </section>
+    </main>
+    <script src="/static/app.js?v=20260513-async2"></script>
+  </body>
+</html>
